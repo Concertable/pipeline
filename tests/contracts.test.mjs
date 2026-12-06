@@ -6,7 +6,8 @@ import test from 'node:test'
 
 const workflowsDirectory = new URL('../.github/workflows/', import.meta.url)
 const workflowNames = readdirSync(workflowsDirectory).filter((name) => name.endsWith('.yml'))
-const reusableNames = workflowNames.filter((name) => name !== 'ci.yml')
+// ci.yml and repository-standards.yml are this repository's own callers, not workflows it offers.
+const reusableNames = workflowNames.filter((name) => !['ci.yml', 'repository-standards.yml'].includes(name))
 
 test('the repository exposes every required reusable workflow contract', () => {
   assert.deepEqual(reusableNames.sort(), [
